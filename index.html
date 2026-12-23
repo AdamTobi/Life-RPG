@@ -3,343 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life RPG</title>
-<meta name="theme-color" content="#0d3b3a">
-<meta name="description" content="Turn real life into an RPG: quests, XP, levels and loot.">
+<title>Life RPG – your real life, played like an RPG</title>
+<meta name="description" content="Turn real life into an RPG: quests, XP, levels and loot. Free, no account, works offline.">
+<meta name="theme-color" content="#15121c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Life RPG">
+<meta property="og:title" content="Life RPG">
+<meta property="og:description" content="Your real life, played like an RPG. Quests, XP, levels and loot.">
+<meta property="og:image" content="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// Opened from the installed app? Go straight to the game.
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('app.html');
+</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f8,#0d1316);--card:light-dark(#fff,#151d21);--line:light-dark(#e2e6e9,#243036);--ink:light-dark(#121619,#eef2f4);--mut:light-dark(#5d6870,#93a1a8);--hud:light-dark(#0d3b3a,#0b2c2b);--acc:#ff5a36;--c0:#8a9199;--c1:#2f7fe0;--c2:#8b5cf6;--c3:#f0a20b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-.bar{height:8px;border-radius:6px;background:light-dark(#dfe5e8,#243036);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;transition:width .5s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#15121c url(landing-bg.jpg) center bottom/cover no-repeat;color:#f3ece4;font:16px/1.55 Inter,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100svh}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(#15121c 0%,rgba(21,18,28,.88) 45%,rgba(21,18,28,0) 72%);pointer-events:none}
+main{position:relative;text-shadow:0 1px 8px #0b0910,0 0 2px #0b0910;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,10vh,110px) 20px 40px}
+.logo{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+h1{font:700 clamp(44px,9vw,84px)/1 "Chakra Petch",Inter,sans-serif;margin:18px 0 6px;letter-spacing:.01em}
+h1 span{color:#ff8a3d}
+.tag{margin:0 0 28px;font-size:clamp(16px,2.4vw,20px);color:#d9cfc5;max-width:34ch}
+.dl{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:16px 30px;background:#ff7a2e;color:#1a0f08;font:700 20px "Chakra Petch",Inter,sans-serif;box-shadow:0 6px 26px rgba(255,122,46,.45);cursor:pointer;transition:transform .15s,background .15s}
+.dl:hover{background:#ff9150;transform:translateY(-1px)}
+.dl svg{width:22px;height:22px}
+.alt{margin-top:14px;color:#d9cfc5;font-size:15px}
+.alt a{color:#ffb36b}
+.small{margin-top:8px;font-size:13px;color:#a99f96}
+:focus-visible{outline:3px solid #ffb36b;outline-offset:3px}
+dialog{max-width:440px;width:calc(100% - 32px);border:1px solid #3a3040;border-radius:16px;background:#1d1824;color:#f3ece4;padding:24px;text-align:left}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{font:700 22px "Chakra Petch",Inter,sans-serif;margin:0 0 10px}
+dialog ol{padding-left:20px;margin:10px 0}dialog li{margin:6px 0}
+dialog .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+dialog button,dialog a.btn{border:1px solid #4a3f52;background:#2a2332;color:#f3ece4;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none}
+dialog .main{background:#ff7a2e;border-color:#ff7a2e;color:#1a0f08;font-weight:600}
+kbd{background:#2a2332;border:1px solid #4a3f52;border-radius:5px;padding:0 5px;font:inherit;font-size:.92em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-.hud{background:var(--hud);color:#fff;padding:22px 0 26px}
-.hud .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.lv{width:92px;height:92px;flex:none;border:3px solid var(--acc);border-radius:18px;display:grid;place-items:center;text-align:center;background:rgba(255,255,255,.06)}
-.lv b{font:700 40px/1 "Chakra Petch",sans-serif;display:block}.lv small{font-size:12px;opacity:.8}
-.who{flex:1 1 260px}.who h1{font-size:clamp(30px,6vw,44px)}
-.who .sub{opacity:.85;margin:6px 0 10px;font-size:15px}
-.hud .bar{background:rgba(255,255,255,.18);height:12px}.hud .bar i{background:var(--acc)}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.stat{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:14px}.stat b{font:700 20px "Chakra Petch",sans-serif;margin-right:4px}
-</style>
-<header class="hud">
-  <div class="wrap">
-    <div class="row">
-      <div class="lv"><div><small>Level</small><b id="aLv">1</b></div></div>
-      <div class="who">
-        <h1 id="aRank">Recruit</h1>
-        <div class="sub" id="aSub">Loading your save…</div>
-        <div class="bar"><i id="aBar" style="width:0%"></i></div>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="sXp">0</b>total XP</div>
-      <div class="stat"><b id="sStreak">0</b>day streak</div>
-      <div class="stat"><b id="sToday">0</b>quests today</div>
-      <div class="stat"><b id="sLoot">0</b>unclaimed loot</div>
-    </div>
-  </div>
-</header>
-
-<style>
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin:18px auto 6px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 10px;align-items:center;text-align:left;width:100%}
-.cat svg{width:32px;height:32px;grid-row:span 3}
-.cat h3{font-size:16px;display:flex;justify-content:space-between;gap:6px}.cat h3 span{color:var(--mut);font-size:14px;flex:none}
-.cat p{margin:0;color:var(--mut);font-size:12px}
-.cat[aria-pressed=true]{border-color:var(--cc);box-shadow:inset 0 0 0 1px var(--cc)}
-@media(max-width:480px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="wrap cats" id="cats" aria-label="Categories, tap one to filter"></section>
-
-<style>
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 10px;padding-bottom:2px}
-.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;white-space:nowrap;font-weight:600}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.filt{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--mut);font-size:14px;min-height:28px}
-.filt button{border:0;background:none;color:var(--acc);text-decoration:underline;padding:4px}
-.list{display:grid;gap:8px}
-.q{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:12px 14px;text-align:left;width:100%;min-height:60px}
-.q .box{width:30px;height:30px;border:2px solid var(--cc);border-radius:8px;display:grid;place-items:center;grid-row:span 2}
-.q.done .box{background:var(--cc)}.q.done .box::after{content:"";width:10px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
-.q .t{font-weight:600}.q.done .t{text-decoration:line-through;color:var(--mut)}
-.q .meta{font-size:13px;color:var(--mut);grid-column:2}
-.q .ev{color:var(--acc);font-weight:600}
-.q .xp{font:700 16px "Chakra Petch",sans-serif;color:var(--cc);grid-row:span 2;text-align:right}
-.q .del{font-size:12px;color:var(--mut);text-decoration:underline;margin-left:8px}
-.empty{color:var(--mut);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
-</style>
-<main class="wrap">
-  <nav class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-t="daily" aria-selected="true">Today</button>
-    <button role="tab" data-t="weekly" aria-selected="false">This week</button>
-    <button role="tab" data-t="boss" aria-selected="false">Bosses</button>
-    <button role="tab" data-t="loot" aria-selected="false">Loot <span id="lootBadge"></span></button>
-  </nav>
-  <div class="filt" id="filt"></div>
-  <div class="list" id="list"></div>
-
-<style>
-.box2{margin:18px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.box2 summary{cursor:pointer;font-weight:600;min-height:32px}
-.add form{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;margin-top:10px}
-@media(max-width:760px){.add form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add form input{grid-column:1/-1}}
-.add input,.add select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;min-height:44px;font-size:16px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:6px;margin-top:10px}
-.pick label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.pick input{width:20px;height:20px;accent-color:var(--acc)}
-.note{color:var(--mut);font-size:13px;margin:8px 0 0}
-.foot{color:var(--mut);font-size:13px;margin:18px 0 40px}
-</style>
-  <details class="box2 add">
-    <summary>+ Add your own quest</summary>
-    <form id="addForm">
-      <input id="qTitle" placeholder="Quest, e.g. Read 20 pages" maxlength="80" required aria-label="Quest name">
-      <select id="qCat" aria-label="Category"></select>
-      <select id="qKind" aria-label="Type"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="boss">Boss (one-time)</option></select>
-      <select id="qSize" aria-label="Size"><option value="S">Small · 10 XP</option><option value="M" selected>Medium · 25 XP</option><option value="L">Large · 50 XP</option><option value="B">Boss · 150 XP</option></select>
-      <button class="btn" type="submit">Add</button>
-    </form>
-  </details>
-  <details class="box2">
-    <summary>Choose your categories</summary>
-    <div class="pick" id="pick"></div>
-    <p class="note">Turn off what you don't want right now. Your XP and levels stay saved, and you can turn a category back on any time.</p>
-  </details>
-  <details class="box2">
-    <summary>Backup and restore</summary>
-    <p class="note">Your progress is saved on this device. Download a backup to keep it safe, or to move it to another phone or computer.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-      <button class="btn" id="bkOut" type="button">Download backup</button>
-      <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">Restore from backup<input id="bkIn" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>
-    </div>
-    <p class="note" id="bkMsg"></p>
-  </details>
-  <p class="foot" id="foot">Loading…</p>
+<main>
+  <img class="logo" src="icon-192.png" alt="" width="84" height="84">
+  <h1>Life <span>RPG</span></h1>
+  <p class="tag">Your real life, played like an RPG. Quests, XP, levels and loot for the grind that actually matters.</p>
+  <button class="dl" id="dl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the app</button>
+  <div class="alt">or <a href="app.html">play in your browser</a></div>
+  <div class="small">Free · No account · Works offline · Windows, Mac, Android, iPhone</div>
 </main>
 
-<style>
-.drop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:16px;z-index:9}
-.drop.on{display:grid}
-.drop .card{background:var(--card);border-radius:18px;padding:26px 22px;max-width:380px;width:100%;text-align:center;border-top:6px solid var(--rc)}
-.drop .r{font:700 14px "Chakra Petch",sans-serif;color:var(--rc)}
-.drop h2{font-size:30px;margin:8px 0 6px}
-.drop p{color:var(--mut);margin:0 0 18px}
-.chest{width:84px;height:70px;margin:0 auto 10px;animation:pop .5s ease-out}
-@keyframes pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1)}}
-.loot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rc);border-radius:12px;padding:12px 14px}
-.loot .n{font-weight:600}.loot .m{font-size:13px;color:var(--mut)}
-.loot.claimed{opacity:.55}.loot .rp{font:700 13px "Chakra Petch",sans-serif;color:var(--rc)}
-.ghost{border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
-</style>
-<div class="drop" id="drop" role="dialog" aria-modal="true" aria-labelledby="dropName">
-  <div class="card">
-    <svg class="chest" viewBox="0 0 84 70" aria-hidden="true"><rect x="6" y="26" width="72" height="40" rx="6" fill="var(--rc)"/><path d="M6 30 Q42 2 78 30 V34 H6Z" fill="var(--rc)" opacity=".8"/><rect x="6" y="32" width="72" height="6" fill="#000" opacity=".25"/><rect x="36" y="30" width="12" height="16" rx="3" fill="#fff"/></svg>
-    <div class="r" id="dropRar">Rare chest</div>
-    <h2 id="dropName">Reward</h2>
-    <p id="dropNote">Saved in your Loot tab. Claim it whenever you like.</p>
-    <button class="btn" id="dropOk">Nice</button>
-  </div>
-</div>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT"></h2>
+  <div id="dlgB"></div>
+  <div class="row" id="dlgR"></div>
+</dialog>
 
 <script>
-{
-const W='fill="#fff"',S='fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"',SC='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"';
-const CATS={
-health:{n:'Health & Fitness',c:'#e5484d',i:'<path d="M12 21C4 15 2 11 4 7.5 6 4.5 10 5 12 8c2-3 6-3.5 8-.5 2 3.5 0 7.5-8 13.5Z"/>'},
-nutrition:{n:'Nutrition',c:'#46a758',i:'<path d="M12 7c-3-2-8-1-8 5 0 5 3 9 5 9 1.5 0 2-1 3-1s1.5 1 3 1c2 0 5-4 5-9 0-6-5-7-8-5Z"/><path d="M12 7c0-2 1-4 3-5" '+SC+'/>'},
-sleep:{n:'Sleep & Recovery',c:'#3e63dd',i:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'},
-finance:{n:'Finance (learning)',c:'#c9930a',i:'<circle cx="12" cy="12" r="10"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">€</text>'},
-career:{n:'Career & Skills',c:'#0e7c86',i:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3" '+SC+'/>'},
-relationship:{n:'Relationship',c:'#d6409f',i:'<path d="M9 19C3 15 2 11.5 3.5 9 5 7 8 7.5 9 9.5c1-2 4-2.5 5.5-.5C16 11.5 15 15 9 19Z"/><path d="M16 15c4-3 5.5-5.5 4.5-7.5-1-1.6-3.2-1.3-4.2.3" '+SC+'/>'},
-social:{n:'Social & Friends',c:'#f76b15',i:'<circle cx="8" cy="8" r="3.5"/><circle cx="16.5" cy="9" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6Z"/><path d="M13.5 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5Z"/>'},
-home:{n:'Home & Chores',c:'#978365',i:'<path d="M3 11 12 3l9 8v10H3Z"/><rect x="10" y="14" width="4" height="7" '+W+'/>'},
-mind:{n:'Mind & Wellbeing',c:'#12a594',i:'<circle cx="12" cy="12" r="10"/><path d="M6 12c2-3 4-3 6 0s4 3 6 0" '+S+'/>'},
-outdoors:{n:'Outdoors & Adventure',c:'#5b8a3a',i:'<path d="M2 20 9 7l4 6 2-3 7 10Z"/><circle cx="18" cy="5" r="2"/>'},
-gaming:{n:'Gaming & Content',c:'#7c5cff',i:'<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4" '+S+'/><circle cx="15" cy="11.5" r="1.3" '+W+'/><circle cx="17.5" cy="14" r="1.3" '+W+'/>'},
-creative:{n:'Creativity & Hobbies',c:'#ab4aba',i:'<path d="M4 20l1-5L16 4l4 4L9 19Z"/><path d="M14 6l4 4" '+S+'/>'}};
-const KEYS=Object.keys(CATS);
-const SIZE={S:10,M:25,L:50,B:150};
-const WIN=[12,1,2],SPR=[3,4,5],SUM=[6,7,8],AUT=[9,10,11];
-const SEASON=m=>WIN.includes(m)?'Winter':SPR.includes(m)?'Spring':SUM.includes(m)?'Summer':'Autumn';
-const BASE=[
-['h1','health','daily','Walk 8,000 steps','M'],['h2','health','daily','Do 3 sets of push-ups','S'],['h3','health','daily','Drink 2 litres of water','S'],['h4','health','daily','10 minutes of stretching','S'],['h5','health','daily','Lights out before midnight','M'],['h6','health','daily','Cook a meal instead of ordering','M'],
-['h7','health','weekly','Three workouts this week','L'],['h8','health','weekly','A long walk or hike, 1 hour or more','L'],
-['h9','health','boss','Run 5 km without stopping','B'],['h10','health','boss','30 days in a row of 8,000 steps','B'],
-['n1','nutrition','daily','Eat two portions of vegetables','M'],['n2','nutrition','daily','Eat a piece of fruit','S'],['n3','nutrition','daily','No sugary drinks today','S'],['n4','nutrition','daily','Have a proper breakfast','S'],
-['n5','nutrition','weekly','Cook a recipe you have never made','L'],['n6','nutrition','weekly','Prep meals for the next few days','M'],
-['n7','nutrition','boss','30 days without energy drinks','B'],['n8','nutrition','boss','Learn to cook 10 different meals','B'],
-['s1','sleep','daily','No screens 30 minutes before bed','M'],['s2','sleep','daily','No caffeine after 15:00','S'],['s3','sleep','daily','Sleep 7 hours or more','M'],['s4','sleep','daily','Wake up within 30 minutes of your usual time','S'],
-['s5','sleep','weekly','Five nights in bed before midnight','L'],['s6','sleep','weekly','A real rest day, no hard training','M'],
-['s7','sleep','boss','14 nights in a row with 7+ hours of sleep','B'],
-['fl1','finance','daily','Read one article about money or the economy','S'],['fl2','finance','daily','Learn one finance term and what it means','S'],['fl3','finance','daily','Watch a short video that explains a money topic','S'],
-['fl4','finance','weekly','Read a chapter of a personal finance book','M'],['fl5','finance','weekly','Learn how one thing works: interest, inflation, ETFs or taxes','L'],['fl6','finance','weekly','Explain something you learned about money to someone','M'],
-['fl7','finance','boss','Finish a whole personal finance book','B'],['fl8','finance','boss','Complete a free beginner course on finance','B'],
-['c1','career','daily','Learn one new shortcut or command in a tool you use','S'],['c2','career','daily','30 minutes on a course or tutorial','M'],['c3','career','daily','Finish your most important work task first','M'],
-['c4','career','weekly','Finish a small skill project','L'],['c5','career','weekly','Ask someone for feedback on your work','M'],['c6','career','weekly','Tidy your notes and plan next week','S'],
-['c7','career','boss','Finish an online course','B'],['c8','career','boss','Build the first version of a real app','B'],
-['r1','relationship','daily','Ask about their day and really listen','S'],['r2','relationship','daily','Give a genuine compliment','S'],['r3','relationship','daily','A meal together with phones away','M'],
-['r4','relationship','weekly','Plan a date','L'],['r5','relationship','weekly','Do something they enjoy, together','M'],['r6','relationship','weekly','Surprise them with something small','M'],
-['r7','relationship','boss','Plan a surprise weekend trip','B'],
-['so1','social','daily','Message a friend just to check in','S'],
-['so2','social','weekly','Call or meet a friend','M'],['so3','social','weekly','Play co-op with a friend','M'],['so4','social','weekly',"Reconnect with someone you haven't talked to in a while",'L'],
-['so5','social','boss','Organise a get-together','B'],
-['ho1','home','daily','10-minute tidy-up','S'],['ho2','home','daily','Dishes done before bed','S'],['ho3','home','daily','Make your bed','S'],
-['ho4','home','weekly','Do the laundry','M'],['ho5','home','weekly','Vacuum or clean the floors','M'],['ho6','home','weekly','Clean your desk and setup','M'],
-['ho7','home','boss','Declutter a whole room','B'],['ho8','home','boss','Deep-clean the kitchen','B'],
-['m1','mind','daily','10-minute walk without your phone','S'],['m2','mind','daily','Write down 3 good things from today','S'],['m3','mind','daily','5 minutes of calm breathing','S'],['m4','mind','daily','Read 10 pages of a book','M'],
-['m5','mind','weekly','An evening without screens','L'],['m6','mind','weekly','Write a short weekly reflection','M'],
-['m7','mind','boss','30 days of journaling','B'],
-['o1','outdoors','daily','20 minutes outside in daylight','S'],
-['o2','outdoors','weekly','Hike a trail you have never done','L'],['o3','outdoors','weekly','Visit a place nearby you have never been','M'],['o4','outdoors','weekly','A bike ride or long walk outdoors','M'],
-['o5','outdoors','boss','Climb a mountain peak','B'],['o6','outdoors','boss','Sleep a night outdoors or in a mountain hut','B'],
-['g1','gaming','daily','Stop gaming by 1:00','M'],['g2','gaming','daily','5-minute break for every hour played','S'],['g3','gaming','daily','Work on one clear in-game goal','S'],
-['g4','gaming','weekly','Stream for at least an hour','L'],['g5','gaming','weekly','Edit one clip in DaVinci Resolve','L'],['g6','gaming','weekly','Finish one farming goal','M'],
-['g7','gaming','boss','Publish your first edited YouTube video','B'],['g8','gaming','boss','Complete 10 stream sessions','B'],
-['cr1','creative','daily','15 minutes on a hobby','S'],['cr2','creative','daily','Draw, write or make music for 10 minutes','S'],
-['cr3','creative','weekly','Finish a small creative piece','L'],['cr4','creative','weekly','Learn a new technique','M'],
-['cr5','creative','boss','Finish a big creative project','B'],
-['e1','outdoors','weekly','Build a snowman','M',WIN],['e2','social','weekly','Help a neighbour clear snow','L',WIN],['e3','outdoors','weekly','Go sledding or skiing','L',WIN],['e4','social','weekly','Visit a Christmas market','M',[12]],
-['e5','home','weekly','Spring cleaning: one big area','L',SPR],['e6','creative','weekly','Plant something','M',SPR],
-['e7','outdoors','weekly','Swim in a lake or pool','M',SUM],['e8','relationship','weekly','Watch a sunset together','M',SUM],['e9','social','weekly','Have a picnic or barbecue','M',SUM],
-['e10','outdoors','weekly','A forest walk or mushroom picking','M',AUT],['e11','creative','weekly','Carve a pumpkin','M',[10]]
-].map(([id,cat,kind,t,s,mo])=>({id,cat,kind,t,s,mo}));
-const LOOT={common:['Your favourite snack','One more episode or video','30 minutes of guilt-free gaming','A fancy coffee'],
-rare:['A guilt-free gaming evening','Order takeaway','A cheap game or skin, up to €10','Sleep in at the weekend'],
-epic:['A game you want, up to €30','A date night out','Something for your setup, up to €40'],
-legendary:['A full gaming day, zero guilt','That thing you have been eyeing, up to €100']};
-const RC={common:'var(--c0)',rare:'var(--c1)',epic:'var(--c2)',legendary:'var(--c3)'};
-const RANKS=[[1,'Recruit'],[5,'Initiate'],[10,'Adept'],[15,'Veteran'],[20,'Elite'],[30,'Champion'],[40,'Legend'],[50,'Mythic']];
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=()=>dk(new Date());
-const month=()=>new Date().getMonth()+1;
-const week=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return 'W'+dk(d)};
-const per=q=>q.kind==='daily'?today():q.kind==='weekly'?week():'once';
-let docs={},store=null,ready=false,mode='',tab='daily',filt='all';
+let promptEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvt = e; });
+addEventListener('appinstalled', () => show('done'));
 
-const prof=()=>{const p=docs.profile||{},xp={};KEYS.forEach(k=>xp[k]=0);Object.assign(xp,p.xp||{});return {xp,pity:p.pity|0,days:Array.isArray(p.days)?p.days.slice():[]}};
-const total=xp=>Object.values(xp).reduce((a,b)=>a+(+b||0),0);
-const active=()=>{const s=docs.settings;return Array.isArray(s?.cats)?KEYS.filter(k=>s.cats.includes(k)):KEYS};
-const lvl=(xp,b,s)=>{let l=1,n=b;while(xp>=n){xp-=n;l++;n=b+s*(l-1)}return{l,into:xp,need:n}};
-const quests=()=>BASE.filter(q=>!q.mo||q.mo.includes(month())).concat(Object.keys(docs).filter(k=>k.startsWith('custom-')).map(k=>({...docs[k],id:k,custom:true})));
-const isDone=q=>{const d=docs['done-'+q.id];return !!d&&d.p===per(q)};
-const rank=l=>RANKS.filter(r=>l>=r[0]).pop()[1];
-const icon=(k,cls)=>`<svg viewBox="0 0 24 24" fill="currentColor" style="color:${CATS[k].c}" aria-hidden="true"${cls?` class="${cls}"`:''}>${CATS[k].i}</svg>`;
-function streak(days){const set=new Set(days);let d=new Date(),n=0;if(!set.has(dk(d)))d.setDate(d.getDate()-1);while(set.has(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+const isOpera = /OPR\/|Opera|OPX\//.test(ua);
+const isFirefox = /Firefox\//.test(ua);
+const isEdge = /Edg\//.test(ua);
+const isChromium = /Chrome\//.test(ua) && !isOpera;
+const isMacSafari = /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Firefox|Edg/.test(ua) && !isIOS;
 
-function render(){
-  const p=prof(),tot=total(p.xp),a=lvl(tot,100,50),act=active();
-  if(filt!=='all'&&!act.includes(filt))filt='all';
-  $('aLv').textContent=a.l;$('aRank').textContent=rank(a.l);
-  $('aSub').textContent=ready?(a.need-a.into)+' XP to level '+(a.l+1):'Loading your save…';
-  $('aBar').style.width=(a.into/a.need*100)+'%';
-  $('sXp').textContent=tot;$('sStreak').textContent=streak(p.days);
-  $('sToday').textContent=Object.keys(docs).filter(k=>k.startsWith('done-')&&docs[k]?.at===today()).length;
-  const loot=Object.keys(docs).filter(k=>k.startsWith('loot-')),open=loot.filter(k=>!docs[k].claimed).length;
-  $('sLoot').textContent=open;$('lootBadge').textContent=open?'('+open+')':'';
-  $('cats').innerHTML=act.map(k=>{const c=CATS[k],L=lvl(p.xp[k]||0,50,25),m=Math.ceil((L.l+1)/5)*5;
-    return `<button class="cat" style="--cc:${c.c}" data-cat="${k}" aria-pressed="${filt===k}">${icon(k)}<h3>${c.n} <span>Lv ${L.l}</span></h3><div class="bar"><i style="width:${L.into/L.need*100}%;background:${c.c}"></i></div><p>${L.into}/${L.need} XP · chest at Lv ${m}</p></button>`}).join('')||'<div class="empty">No categories on. Turn some on under "Choose your categories".</div>';
-  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
-  $('filt').innerHTML=tab==='loot'?'':filt==='all'?'Showing all categories. Tap a category above to filter.':`Showing ${esc(CATS[filt].n)} <button data-clear="1">Show all</button>`;
-  const list=$('list');
-  if(tab==='loot'){
-    const ks=loot.sort((x,y)=>(docs[x].claimed-docs[y].claimed)||(y>x?1:-1));
-    list.innerHTML=ks.length?ks.map(k=>{const v=docs[k];return `<div class="loot${v.claimed?' claimed':''}" style="--rc:${RC[v.r]||RC.common}"><div><div class="rp">${esc(v.r)}${v.src?' · '+esc(v.src):''}</div><div class="n">${esc(v.name)}</div><div class="m">${esc(v.at||'')}${v.claimed?' · claimed':''}</div></div>${v.claimed?'':`<button class="ghost" data-claim="${esc(k)}">Claim</button>`}</div>`}).join(''):'<div class="empty">No loot yet. Finish quests to roll for chests.</div>';
-  }else{
-    const qs=quests().filter(q=>q.kind===tab&&act.includes(q.cat)&&(filt==='all'||q.cat===filt)).sort((x,y)=>(isDone(x)-isDone(y))||((y.mo?1:0)-(x.mo?1:0))||(KEYS.indexOf(x.cat)-KEYS.indexOf(y.cat)));
-    list.innerHTML=qs.length?qs.map(q=>{const c=CATS[q.cat]||CATS.health,d=isDone(q);
-      return `<button class="q${d?' done':''}" style="--cc:${c.c}" data-q="${esc(q.id)}" ${ready?'':'disabled'} aria-pressed="${d}"><span class="box"></span><span class="t">${esc(q.t)}</span><span class="xp">+${SIZE[q.s]||10} XP</span><span class="meta">${q.mo?'<span class="ev">'+SEASON(month())+' event</span> · ':''}${esc(c.n)}${q.custom?'<span class="del" data-del="'+esc(q.id)+'">remove</span>':''}</span></button>`}).join(''):'<div class="empty">No quests here yet. Add your own below.</div>';
+function which() {
+  if (isIOS) return 'ios';
+  if (isAndroid) return 'android';
+  if (isMacSafari) return 'macsafari';
+  if (isChromium) return 'chromium';
+  return 'other';
+}
+
+const copyBtn = '<button type="button" id="copy">Copy link</button>';
+const playBtn = '<a class="btn" href="app.html">Play in browser instead</a>';
+const okBtn = '<button type="button" class="main" id="ok">OK</button>';
+const TEXT = {
+  done: ['Installed!', '<p>Life RPG is now on your device. Open it from your <b>Start menu</b>, <b>taskbar</b>, <b>desktop</b> or <b>home screen</b>, just like any other app.</p>', '<a class="btn main" href="app.html">Open it here now</a>'],
+  ios: ['Install on iPhone or iPad', '<p>In <b>Safari</b>:</p><ol><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol><p>If you are not in Safari, copy the link and open it in Safari first.</p>', copyBtn + okBtn],
+  android: ['Install on Android', '<ol><li>Open your browser menu (<kbd>⋮</kbd> or <kbd>☰</kbd>).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm.</li></ol><p>The app then appears on your home screen and in your app list.</p>', copyBtn + okBtn],
+  macsafari: ['Install on Mac', '<ol><li>In the menu bar, click <b>File</b>.</li><li>Choose <b>Add to Dock</b>.</li><li>Click <b>Add</b>.</li></ol>', copyBtn + okBtn],
+  chromium: ['Install the app', '<p>Click the <b>install icon</b> at the right end of the address bar (a small screen with a plus or arrow).</p><p>Or open the menu ' + (isEdge ? '<kbd>⋯</kbd> › <b>Apps</b> › <b>Install Life RPG</b>' : '<kbd>⋮</kbd> › <b>Cast, save and share</b> › <b>Install page as app</b>') + '.</p><p>Already installed? Open <b>Life RPG</b> from your Start menu or desktop.</p>', okBtn],
+  other: ['This browser can\'t install apps', '<p>' + (isOpera ? 'Opera' : isFirefox ? 'Firefox' : 'This browser') + ' can open Life RPG, but it can\'t install it as an app.</p><ol><li>Click <b>Copy link</b>.</li><li>Open <b>Microsoft Edge</b> (already on every Windows PC) or <b>Google Chrome</b>.</li><li>Paste the link and click <b>Download the app</b> there.</li></ol><p>After that, the app opens on its own, whatever your main browser is.</p>', copyBtn + playBtn]
+};
+
+const dlg = document.getElementById('dlg');
+function show(kind) {
+  const [t, b, r] = TEXT[kind];
+  document.getElementById('dlgT').textContent = t;
+  document.getElementById('dlgB').innerHTML = b;
+  document.getElementById('dlgR').innerHTML = r;
+  const c = document.getElementById('copy');
+  if (c) c.onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); c.textContent = 'Copied!'; }
+    catch { prompt('Copy this link:', location.href.split('#')[0]); }
+  };
+  const ok = document.getElementById('ok');
+  if (ok) ok.onclick = () => dlg.close();
+  if (!dlg.open) dlg.showModal();
+}
+
+document.getElementById('dl').onclick = async () => {
+  if (promptEvt) {
+    promptEvt.prompt();
+    const { outcome } = await promptEvt.userChoice;
+    promptEvt = null;
+    if (outcome === 'accepted') show('done');
+    return;
   }
-  const cs=$('qCat'),cur=cs.value;cs.innerHTML=act.map(k=>`<option value="${k}">${esc(CATS[k].n)}</option>`).join('');if(act.includes(cur))cs.value=cur;
-  $('pick').innerHTML=KEYS.map(k=>`<label>${icon(k)}<input type="checkbox" data-pick="${k}" ${act.includes(k)?'checked':''} ${ready?'':'disabled'}>${esc(CATS[k].n)}</label>`).join('');
-  $('foot').textContent=mode;
-}
+  show(which());
+};
 
-function rollLoot(q,p){
-  const ch={S:.25,M:.4,L:.7,B:1}[q.s]||.25;
-  if(Math.random()>=ch)return null;
-  let r;const x=Math.random();
-  if(q.s==='B')r=x<.2?'legendary':'epic';
-  else r=x<.02?'legendary':x<.12?'epic':x<.4?'rare':'common';
-  p.pity++;if(r==='epic'||r==='legendary')p.pity=0;else if(p.pity>=10){r='epic';p.pity=0}
-  return r;
-}
-const pick=r=>LOOT[r][Math.floor(Math.random()*LOOT[r].length)];
-function show(r,name,note){$('drop').style.setProperty('--rc',RC[r]);$('dropRar').textContent=r[0].toUpperCase()+r.slice(1)+' chest';$('dropName').textContent=name;$('dropNote').textContent=note;$('drop').classList.add('on');$('dropOk').focus()}
-
-async function put(k,v){docs[k]=v;render();try{await store.set(k,v)}catch(e){mode='Could not save that change. Check your connection and try again.';render()}}
-async function del(k){delete docs[k];render();try{await store.del(k)}catch(e){mode='Could not save that change.';render()}}
-
-async function toggle(q){
-  if(!ready)return;
-  const p=prof(),key='done-'+q.id,c=CATS[q.cat]?q.cat:'health',before=lvl(p.xp[c],50,25).l,aBefore=lvl(total(p.xp),100,50).l;
-  if(isDone(q)){const d=docs[key];p.xp[c]=Math.max(0,p.xp[c]-(d.xp|0));if(d.loot&&docs[d.loot]&&!docs[d.loot].claimed)await del(d.loot);await del(key);await put('profile',p);return}
-  const xp=SIZE[q.s]||10;p.xp[c]+=xp;if(!p.days.includes(today()))p.days=p.days.concat(today()).slice(-400);
-  const r=rollLoot(q,p);let lk=null,msgs=[];
-  if(r){lk='loot-'+Date.now();const name=pick(r);await put(lk,{r,name,at:today(),claimed:false,src:CATS[c].n});msgs.push([r,name,'From: '+q.t])}
-  const after=lvl(p.xp[c],50,25).l;
-  if(Math.floor(after/5)>Math.floor(before/5)){const mk='loot-'+(Date.now()+1),name=pick('epic');await put(mk,{r:'epic',name,at:today(),claimed:false,src:CATS[c].n+' Lv '+after+' milestone'});msgs.push(['epic',name,CATS[c].n+' reached level '+after+'. Milestone chest!'])}
-  await put(key,{p:per(q),xp,loot:lk,at:today()});await put('profile',p);
-  const aAfter=lvl(total(p.xp),100,50).l;
-  if(msgs.length){const m=msgs[msgs.length-1];show(m[0],m[1],(aAfter>aBefore?'Level up! You are now level '+aAfter+'. ':'')+m[2])}
-  else if(aAfter>aBefore)show('rare','Level '+aAfter,'Account level up. Rank: '+rank(aAfter)+'.');
-}
-
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){filt=filt===b.dataset.cat?'all':b.dataset.cat;if(tab==='loot')tab='daily';render()}});
-$('filt').addEventListener('click',e=>{if(e.target.closest('[data-clear]')){filt='all';render()}});
-$('list').addEventListener('click',e=>{
-  const dl=e.target.closest('[data-del]');if(dl){e.stopPropagation();if(ready)del(dl.dataset.del);return}
-  const cl=e.target.closest('[data-claim]');if(cl){if(ready){const v={...docs[cl.dataset.claim],claimed:true,claimedAt:today()};put(cl.dataset.claim,v)}return}
-  const b=e.target.closest('[data-q]');if(b){const q=quests().find(x=>x.id===b.dataset.q);if(q)toggle(q)}
-});
-$('pick').addEventListener('change',e=>{const i=e.target.closest('[data-pick]');if(!i||!ready)return;
-  const set=new Set(active());i.checked?set.add(i.dataset.pick):set.delete(i.dataset.pick);put('settings',{cats:KEYS.filter(k=>set.has(k))})});
-$('dropOk').addEventListener('click',()=>$('drop').classList.remove('on'));
-$('drop').addEventListener('click',e=>{if(e.target.id==='drop')$('drop').classList.remove('on')});
-addEventListener('keydown',e=>{if(e.key==='Escape')$('drop').classList.remove('on')});
-$('addForm').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;const t=$('qTitle').value.trim();if(!t||!$('qCat').value)return;
-  const kind=$('qKind').value;put('custom-'+Date.now(),{t,cat:$('qCat').value,kind,s:kind==='boss'?'B':$('qSize').value});
-  $('qTitle').value='';tab=kind;filt='all';render()});
-
-function local(){
-  const K='liferpg-v1';try{docs=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){docs={}}
-  const save=()=>{try{localStorage.setItem(K,JSON.stringify(docs))}catch(e){}};
-  store={set:async()=>save(),del:async()=>save()};ready=true;mode='Progress is saved on this device. Use Backup and restore to keep a copy or move it.';render();
-}
-local();
-$('bkOut').addEventListener('click',()=>{const data=JSON.stringify({app:'life-rpg',v:1,at:new Date().toISOString(),docs},null,1);
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='life-rpg-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
-  $('bkMsg').textContent='Backup downloaded.'});
-$('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const j=JSON.parse(await f.text());if(!j||j.app!=='life-rpg'||typeof j.docs!=='object')throw 0;
-    docs=j.docs;await store.set();render();$('bkMsg').textContent='Backup restored.'}
-  catch(err){$('bkMsg').textContent='That file is not a Life RPG backup.'}});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

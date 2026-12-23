@@ -1,6 +1,6 @@
 // Keeps the app working offline. Bump VERSION after changing any file.
-const VERSION = 'life-rpg-v2';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const VERSION = 'life-rpg-v3';
+const FILES = ['./', './index.html', './app.html', './landing-bg.jpg', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
@@ -17,6 +17,6 @@ self.addEventListener('fetch', e => {
         caches.open(VERSION).then(c => c.put(e.request, copy));
       }
       return r;
-    }).catch(() => caches.match(e.request).then(m => m || caches.match('./index.html')))
+    }).catch(() => caches.match(e.request).then(m => m || caches.match('./app.html')))
   );
 });

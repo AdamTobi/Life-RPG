@@ -2,7 +2,7 @@
   "name": "Life RPG",
   "short_name": "Life RPG",
   "description": "Turn real life into an RPG: quests, XP, levels and loot.",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0d1316",
